@@ -42,7 +42,7 @@ public class BDecoder {
     * Constants for encoding purposes
     */
     public static final String DEFAULT_ENCODING = "UTF8";
-    public static final String BYTE_ENCODING = "ISO-8859-1";
+    public static final String BYTE_ENCODING = "ISO-8859-15";
     public static Charset BYTE_CHARSET;
     public static Charset DEFAULT_CHARSET;
 
@@ -69,7 +69,7 @@ public class BDecoder {
                     byte[] data)
 
             throws IOException {
-        return (new BDecoder().decodeByteArray(data));
+        return (new BDecoder().decodeBytes(data));
     }
 
     public static Map
@@ -86,7 +86,7 @@ public class BDecoder {
     }
 
     public Map
-            decodeByteArray(
+            decodeBytes(
                     byte[] data)
 
             throws IOException {
@@ -378,7 +378,7 @@ public class BDecoder {
         return tempArray;
     }
 
-    public void
+    void
             setRecoveryMode(
                     boolean r) {
         recovery_mode = r;
@@ -478,7 +478,7 @@ public class BDecoder {
         }
     }
 
-    public static void
+    static void
             main(
                     String[] args) {
         print(new File(

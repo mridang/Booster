@@ -41,9 +41,9 @@ public class BEncoder {
    /**
     * Constants for encoding purposes
     */
-    public static final String DEFAULT_ENCODING = "UTF8";
+    public static final String DEFAULT_ENCODING = "UTF-8";
     public static final String BYTE_ENCODING = "ISO-8859-1";
-    public static Charset BYTE_CHARSET;
+    static Charset BYTE_CHARSET;
     public static Charset DEFAULT_CHARSET;
 
    /**
@@ -61,10 +61,10 @@ public class BEncoder {
         }
     }
 
-    public static byte[] encode(Map object) throws IOException {
+    public static String encode(Map object) throws IOException {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         new BEncoder().encode(baos, object);
-        return baos.toByteArray();
+        return new String(baos.toByteArray(), DEFAULT_CHARSET);
     }
 
     private void
@@ -290,8 +290,8 @@ public class BEncoder {
 
     public static boolean
             listsAreIdentical(
-                    List list1,
-                    List list2) {
+                    java.util.Collection list1,
+                    java.util.Collection list2) {
         if (list1 == null && list2 == null) {
 
             return (true);
@@ -317,7 +317,7 @@ public class BEncoder {
         return (true);
     }
 
-    public static boolean
+    static boolean
             mapsAreIdentical(
                     Map map1,
                     Map map2) {

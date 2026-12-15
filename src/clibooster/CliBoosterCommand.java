@@ -202,7 +202,7 @@ public class CliBoosterCommand {
     * @params  args The command-line arguments passed to the application
     * @returns
     */
-    public File getFilenameFromArguments(String[] args) throws Exception {
+    public String getFilenameFromArguments(java.util.List<String> args) throws Exception {
         try {
             File torrentFile;
 
@@ -227,7 +227,7 @@ public class CliBoosterCommand {
     * @params  args The command-line arguments passed to the application
     * @returns
     */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         CliBoosterCommand cli = new CliBoosterCommand();
         File torrentFile;
         Map torrentData;
